@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'">
+  <title>Order Printer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Order Printer</h1>
+    <nav>
+      <button data-tab="orders" class="tab active">Orders</button>
+      <button data-tab="settings" class="tab">Settings</button>
+    </nav>
+  </header>
+
+  <section id="orders" class="panel">
+    <div class="toolbar">
+      <button id="refresh">Refresh orders</button>
+      <label class="check"><input type="checkbox" id="includeFulfilled"> Include fulfilled</label>
+      <span class="spacer"></span>
+      <button id="printSlips">Print slips</button>
+      <button id="printLabels">Print address labels</button>
+      <button id="printBoth" class="primary">Print slip + label</button>
+      <button id="printPdf" title="Print a shipping label PDF you downloaded">Print label PDF…</button>
+    </div>
+    <table>
+      <thead>
+        <tr><th><input type="checkbox" id="selectAll"></th><th>Order</th><th>Date</th><th>Ship to</th><th>Items</th><th>Shipping</th><th>Status</th><th></th></tr>
+      </thead>
+      <tbody id="orderRows"><tr><td colspan="8" class="empty">Add your store in Settings, then press Refresh.</td></tr></tbody>
+    </table>
+  </section>
+
+  <section id="settings" class="panel hidden">
+    <form id="settingsForm">
+      <fieldset>
+        <legend>Shopify</legend>
+        <label>Store address <input name="shop" placeholder="your-store.myshopify.com"></label>
+        <p class="hint">Use either an Admin API access token, or the client ID and secret of an app from the Shopify Dev Dashboard. See the README for steps.</p>
+        <label>Admin API access token <input name="accessToken" type="password" placeholder="shpat_…"></label>
+        <label>Client ID <input name="clientId"></label>
+        <label>Client secret <input name="clientSecret" type="password"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Printers</legend>
+        <label>Packing slip printer <select name="slipPrinter"></select></label>
+        <label>Paper size
+          <select name="slipPaper"><option>Letter</option><option>A4</option></select>
+        </label>
+        <label>Label printer <select name="labelPrinter"></select></label>
+        <div class="row">
+          <label>Label width (mm) <input name="labelWidthMm" type="number" step="0.1"></label>
+          <label>Label height (mm) <input name="labelHeightMm" type="number" step="0.1"></label>
+        </div>
+        <p class="hint">4×6 in = 101.6 × 152.4 mm. 62 mm Brother tape = 62 × 100 mm.</p>
+        <label>Packing slip footer <input name="slipFooter"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Auto-print downloaded shipping labels</legend>
+        <label class="check"><input type="checkbox" name="watchEnabled"> Watch a folder and print new label PDFs to the label printer</label>
+        <div class="row">
+          <label class="grow">Folder <input name="watchFolder" placeholder="C:\Users\you\Downloads"></label>
+          <button type="button" id="pickFolder">Browse…</button>
+        </div>
+        <label>Only files whose name contains <input name="watchPattern" placeholder="label"></label>
+      </fieldset>
+      <div class="toolbar">
+        <button type="submit" class="primary">Save</button>
+        <button type="button" id="reloadPrinters">Reload printer list</button>
+      </div>
+    </form>
+  </section>
+
+  <div id="notice" class="notice hidden"></div>
+  <script src="app.js"></script>
+</body>
+</html>

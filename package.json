@@ -8,7 +8,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node --test test/app.test.js",
-    "dist": "electron-builder --win portable nsis"
+    "dist": "electron-builder --win portable"
   },
   "dependencies": {
     "pdf-to-printer": "^5.8.1"
@@ -21,6 +21,6 @@
     "appId": "com.orderprinter.app",
     "files": ["src/**/*", "package.json"],
     "asarUnpack": ["node_modules/pdf-to-printer/dist/*.exe"],
-    "win": { "target": ["nsis", "portable"] }
+    "win": { "target": ["portable"] }
   }
 }

@@ -16,6 +16,9 @@ The app prints to any printer that Windows can see. Check **Settings > Bluetooth
 - **USB label printers** (Munbyn, Rollo, Zebra, Brother QL, DYMO, iDPRT, etc.): plug in by USB and install the Windows driver from the maker's site. Open the printer's *Printing preferences* and set the paper size to your label size (for example 4×6 in / 100×150 mm).
 - **Bluetooth or Wi-Fi only printers**: many can be added in Windows the same way. Some cheap thermal printers only work through their phone app; those can't be driven from a PC.
 
+- **Phomemo PM-241-BT**: connect it with its USB cable (the Bluetooth link is for the Labelife phone app), install the Windows driver from phomemo.com/pages/drivers (search PM-241), then set the paper size to 4×6 / 100×150 in Printing preferences.
+- **Epson EcoTank (e.g. L3270)**: add it over Wi-Fi or USB with Epson's driver as usual.
+
 Print a test page from Windows before using the app.
 
 ## 2. Connect your Shopify store
